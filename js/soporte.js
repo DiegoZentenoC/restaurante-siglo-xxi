@@ -11,15 +11,45 @@ const PERFILES_SOPORTE = Object.freeze({
     cliente: "Cliente",
     bodega: "Encargado de bodega",
     cocina: "Encargado de cocina",
-    finanzas: "Encargado de finanzas"
+    finanzas: "Encargado de finanzas",
+    visitante: "Visitante"
 
 });
 
 /**
- * Configura la información del usuario
- * que accede al centro de ayuda.
- *
- * @param {Object} sesion
+ * Representa a un visitante sin sesión iniciada.
+ */
+const VISITANTE_SOPORTE = Object.freeze({
+
+    id: null,
+    nombre: "Visitante",
+    rol: "visitante"
+
+});
+
+/**
+ * Obtiene el usuario autenticado o el visitante.
+ */
+function obtenerUsuarioSoporte() {
+
+    const sesion = obtenerSesion();
+
+    if (
+        sesion &&
+        sesion.rol !== "visitante" &&
+        Object.hasOwn(PERFILES_SOPORTE, sesion.rol)
+    ) {
+
+        return sesion;
+
+    }
+
+    return VISITANTE_SOPORTE;
+
+}
+
+/**
+ * Configura la información del usuario.
  */
 function configurarUsuarioSoporte(sesion) {
 
@@ -34,15 +64,29 @@ function configurarUsuarioSoporte(sesion) {
 }
 
 /**
- * Configura el regreso al panel del perfil activo.
- *
- * @param {Object} sesion
+ * Configura la navegación según el perfil.
  */
 function configurarNavegacionSoporte(sesion) {
 
-    document.getElementById(
+    const boton = document.getElementById(
         "btnVolverPanel"
-    ).addEventListener("click", () => {
+    );
+
+    if (sesion.rol === "visitante") {
+
+        boton.textContent = "Volver al inicio";
+
+    }
+
+    boton.addEventListener("click", () => {
+
+        if (sesion.rol === "visitante") {
+
+            window.location.href = "index.html";
+
+            return;
+
+        }
 
         redirigirPorPerfil(sesion.rol);
 
@@ -55,17 +99,7 @@ function configurarNavegacionSoporte(sesion) {
  */
 function inicializarSoporte() {
 
-    const sesion = obtenerSesion();
-
-    if (!sesion || !Object.hasOwn(
-        PERFILES_SOPORTE, sesion.rol
-    )) {
-
-        window.location.replace("index.html");
-
-        return;
-
-    }
+    const sesion = obtenerUsuarioSoporte();
 
     configurarUsuarioSoporte(sesion);
 
@@ -89,6 +123,21 @@ document.addEventListener(
 ========================================== */
 
 const GUIAS_SOPORTE = Object.freeze({
+
+    visitante: [
+        {
+            titulo: "Iniciar sesión",
+            descripcion: "Ingresa tu usuario y contraseña para acceder al sistema."
+        },
+        {
+            titulo: "Problemas de acceso",
+            descripcion: "Verifica tus credenciales o consulta con el administrador."
+        },
+        {
+            titulo: "Solicitar soporte",
+            descripcion: "Completa el formulario indicando el problema que presentas."
+        }
+    ],
 
     administrador: [
 
@@ -426,16 +475,7 @@ function validarSolicitudSoporte(datos) {
  */
 function crearSolicitudSoporte(datos) {
 
-    const sesion = obtenerSesion();
-
-    if (!sesion) {
-
-        return {
-            exito: false,
-            mensaje: "La sesión no es válida."
-        };
-
-    }
+    const sesion = obtenerUsuarioSoporte();
 
     const error = validarSolicitudSoporte(datos);
 
