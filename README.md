@@ -23,6 +23,22 @@ diferentes perfiles de usuario dentro de una plataforma web.
 - Módulo de ayuda y soporte.
 - Diseño web adaptable.
 
+## Acceso al sistema
+
+El sistema cuenta con cinco perfiles de usuario:
+
+- Administrador
+- Cliente
+- Bodega
+- Cocina
+- Finanzas
+
+Las credenciales de demostración se proporcionan
+por separado para fines de evaluación académica.
+
+La autenticación es simulada mediante JavaScript
+y almacenamiento local del navegador.
+
 ## Demostración en línea
 
 [Acceder al sistema Restaurante Siglo XXI](https://diegozentenoc.github.io/restaurante-siglo-xxi/)
