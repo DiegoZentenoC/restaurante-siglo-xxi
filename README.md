@@ -30,6 +30,20 @@ diferentes perfiles de usuario dentro de una plataforma web.
 La demostración utiliza datos ficticios y almacenamiento local
 del navegador. No se debe ingresar información personal real.
 
+## Credenciales de demostración
+
+| Perfil | Usuario | Contraseña |
+|---|---|---|
+| Administrador | admin | Admin123 |
+| Cliente | cliente | Cliente123 |
+| Bodega | bodega | Bodega123 |
+| Finanzas | finanzas | Finanzas123 |
+| Cocina | cocina | Cocina123 |
+
+Las cuentas son ficticias y están destinadas exclusivamente
+a la evaluación del prototipo académico. No corresponden
+a credenciales de producción.
+
 ## Perfiles de usuario
 
 | Perfil | Responsabilidad |
