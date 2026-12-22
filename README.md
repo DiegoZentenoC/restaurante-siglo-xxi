@@ -23,6 +23,13 @@ diferentes perfiles de usuario dentro de una plataforma web.
 - Módulo de ayuda y soporte.
 - Diseño web adaptable.
 
+## Demostración en línea
+
+[Acceder al sistema Restaurante Siglo XXI](https://diegozentenoc.github.io/restaurante-siglo-xxi/)
+
+La demostración utiliza datos ficticios y almacenamiento local
+del navegador. No se debe ingresar información personal real.
+
 ## Perfiles de usuario
 
 | Perfil | Responsabilidad |
