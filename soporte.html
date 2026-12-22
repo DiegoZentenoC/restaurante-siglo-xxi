@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Ayuda y soporte | Restaurante Siglo XXI</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <!-- Tipografías -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Estilos del sistema -->
+    <link rel="stylesheet" href="css/estilos.css">
+
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+
+        <div class="container-fluid d-flex
+                    justify-content-between
+                    align-items-center flex-wrap gap-3">
+
+            <div>
+
+                <h4 class="mb-1">
+                    Restaurante Siglo XXI
+                </h4>
+
+                <small class="text-muted">
+                    Centro de ayuda y soporte
+                </small>
+
+            </div>
+
+            <button type="button"
+                    id="btnVolverPanel"
+                    class="btn btn-outline-secondary">
+
+                <i class="bi bi-arrow-left me-2"></i>
+
+                Volver al panel
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <main class="container py-4">
+
+        <!-- Bienvenida -->
+
+        <section class="welcome-banner mb-4">
+
+            <h1 class="h3">
+
+                <i class="bi bi-headset me-2"></i>
+
+                ¿En qué podemos ayudarte?
+
+            </h1>
+
+            <p class="mb-2">
+
+                Consulta las instrucciones de uso y
+                resuelve tus dudas sobre el sistema.
+
+            </p>
+
+            <span id="perfilSoporte"
+                  class="badge text-bg-light">
+
+                Perfil de usuario
+
+            </span>
+
+        </section>
+
+        <!-- Accesos rápidos -->
+
+        <section class="row g-3 mb-4"
+                 aria-label="Accesos de ayuda">
+
+            <div class="col-12 col-md-4">
+
+                <a href="#seccionGuia"
+                   class="text-decoration-none text-reset">
+
+                    <div class="content-card h-100 text-center">
+
+                        <i class="bi bi-book fs-1"></i>
+
+                        <h5 class="mt-3">
+                            Guía de usuario
+                        </h5>
+
+                        <p class="text-muted mb-0">
+                            Aprende a utilizar las funciones
+                            de tu perfil.
+                        </p>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <div class="col-12 col-md-4">
+
+                <a href="#seccionPreguntas"
+                   class="text-decoration-none text-reset">
+
+                    <div class="content-card h-100 text-center">
+
+                        <i class="bi bi-question-circle fs-1"></i>
+
+                        <h5 class="mt-3">
+                            Preguntas frecuentes
+                        </h5>
+
+                        <p class="text-muted mb-0">
+                            Encuentra respuestas a las
+                            consultas más habituales.
+                        </p>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <div class="col-12 col-md-4">
+
+                <a href="#seccionContacto"
+                   class="text-decoration-none text-reset">
+
+                    <div class="content-card h-100 text-center">
+
+                        <i class="bi bi-chat-dots fs-1"></i>
+
+                        <h5 class="mt-3">
+                            Solicitar soporte
+                        </h5>
+
+                        <p class="text-muted mb-0">
+                            Registra una consulta o
+                            informa un problema.
+                        </p>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Guía personalizada -->
+
+        <section id="seccionGuia"
+                 class="content-card mb-4">
+
+            <h2 class="section-title h4 mb-3">
+
+                <i class="bi bi-book me-2"></i>
+
+                Guía de usuario
+
+            </h2>
+
+            <div id="contenidoGuiaSoporte">
+
+                <p class="text-muted">
+                    Cargando instrucciones del perfil...
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Preguntas frecuentes -->
+
+        <section id="seccionPreguntas"
+                 class="content-card mb-4">
+
+            <h2 class="section-title h4 mb-3">
+
+                <i class="bi bi-question-circle me-2"></i>
+
+                Preguntas frecuentes
+
+            </h2>
+
+            <div class="accordion"
+                 id="preguntasFrecuentes">
+
+            </div>
+
+        </section>
+
+        <!-- Solicitud de soporte -->
+
+        <section id="seccionContacto"
+                 class="content-card mb-4">
+
+            <h2 class="section-title h4 mb-3">
+
+                <i class="bi bi-headset me-2"></i>
+
+                Solicitar soporte
+
+            </h2>
+
+            <div class="alert alert-info">
+
+                <i class="bi bi-info-circle me-2"></i>
+
+                Las solicitudes de soporte son simuladas
+                y se almacenan localmente en este prototipo.
+
+            </div>
+
+            <div id="mensajeSoporte"
+                 class="d-none"
+                 role="status"
+                 aria-live="polite">
+            </div>
+
+            <form id="formularioSoporte">
+
+                <div class="row g-3">
+
+                    <div class="col-12 col-md-6">
+
+                        <label for="nombreSoporte"
+                               class="form-label">
+
+                            Usuario
+
+                        </label>
+
+                        <input type="text"
+                               id="nombreSoporte"
+                               class="form-control"
+                               readonly>
+
+                    </div>
+
+                    <div class="col-12 col-md-6">
+
+                        <label for="categoriaSoporte"
+                               class="form-label">
+
+                            Tipo de consulta *
+
+                        </label>
+
+                        <select id="categoriaSoporte"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Seleccione una opción
+                            </option>
+
+                            <option value="acceso">
+                                Problemas de acceso
+                            </option>
+
+                            <option value="funcionalidad">
+                                Problemas de funcionamiento
+                            </option>
+
+                            <option value="consulta">
+                                Consulta de uso
+                            </option>
+
+                            <option value="sugerencia">
+                                Sugerencia de mejora
+                            </option>
+
+                            <option value="otro">
+                                Otro
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label for="asuntoSoporte"
+                               class="form-label">
+
+                            Asunto *
+
+                        </label>
+
+                        <input type="text"
+                               id="asuntoSoporte"
+                               class="form-control"
+                               minlength="5"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label for="descripcionSoporte"
+                               class="form-label">
+
+                            Descripción del problema *
+
+                        </label>
+
+                        <textarea id="descripcionSoporte"
+                                  class="form-control"
+                                  rows="5"
+                                  minlength="10"
+                                  maxlength="1000"
+                                  placeholder="Describe tu consulta sin incluir contraseñas ni información sensible."
+                                  required></textarea>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <small class="text-muted">
+                            (*) Campos obligatorios.
+                        </small>
+
+                    </div>
+
+                    <div class="col-12 text-end">
+
+                        <button type="submit"
+                                id="btnRegistrarSoporte"
+                                class="btn btn-principal"
+                                disabled>
+
+                            <i class="bi bi-send me-2"></i>
+
+                            Registrar solicitud
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Información del sistema -->
+
+        <section class="content-card text-center">
+
+            <i class="bi bi-info-circle fs-3"></i>
+
+            <h5 class="mt-2">
+                Información del sistema
+            </h5>
+
+            <p class="mb-1">
+                Restaurante Siglo XXI
+            </p>
+
+            <p class="text-muted mb-1">
+                Versión 1.0.0
+            </p>
+
+            <small class="text-muted">
+                Prototipo académico de gestión gastronómica.
+            </small>
+
+        </section>
+
+    </main>
+
+    <footer class="text-center text-muted py-4">
+
+        <small>
+            Restaurante Siglo XXI &copy; 2026
+        </small>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/datos.js"></script>
+
+    <script src="js/auth.js"></script>
+
+    <script src="js/soporte.js"></script>
+
+</body>
+
+</html>

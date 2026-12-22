@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Cocina | Restaurante Siglo XXI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/estilos.css">
+
+</head>
+
+<body class="cliente-body">
+
+    <header class="cliente-header">
+
+        <div class="container-fluid px-4 py-3">
+
+            <div class="d-flex flex-wrap align-items-center
+                justify-content-between gap-3">
+
+                <h5 class="mb-0">
+
+                    <i class="bi bi-shop me-2"></i>
+                    Restaurante Siglo XXI | Cocina
+
+                </h5>
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <span id="nombreUsuario"></span>
+
+                    <a href="soporte.html"
+                        class="btn btn-outline-light"
+                        title="Ayuda y soporte"
+                        aria-label="Ayuda y soporte">
+
+                        <i class="bi bi-question-circle"></i>
+
+                    </a>
+
+                    <button type="button"
+                        class="btn btn-outline-light"
+                        id="btnCerrarSesion"
+                        title="Cerrar sesión"
+                        aria-label="Cerrar sesión">
+
+                        <i class="bi bi-box-arrow-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="container-fluid px-4 py-4">
+
+        <section class="cliente-bienvenida mb-4">
+
+            <h1>Panel de cocina</h1>
+
+            <p class="mb-0">
+
+                Gestiona los pedidos y organiza
+                los tiempos de preparación.
+
+            </p>
+
+        </section>
+
+        <div id="mensajeCocina"
+            role="status"
+            aria-live="polite"></div>
+
+        <!-- INDICADORES -->
+
+        <section class="row g-3 mb-4">
+
+            <div class="col-md-4">
+
+                <div class="indicador-modulo">
+
+                    <i class="bi bi-clock text-warning fs-3"></i>
+
+                    <span>Pedidos pendientes</span>
+
+                    <strong class="fs-3 text-warning"
+                        id="totalPendientesCocina">0</strong>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="indicador-modulo">
+
+                    <i class="bi bi-fire text-primary fs-3"></i>
+
+                    <span>En preparación</span>
+
+                    <strong class="fs-3 text-primary"
+                        id="totalPreparacionCocina">0</strong>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="indicador-modulo">
+
+                    <i class="bi bi-check-circle text-success fs-3"></i>
+
+                    <span>Listos para entregar</span>
+
+                    <strong class="fs-3 text-success"
+                        id="totalListosCocina">0</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TABLERO -->
+
+        <section class="content-card">
+
+            <div class="d-flex flex-wrap
+                justify-content-between align-items-center
+                gap-3 mb-4">
+
+                <div>
+
+                    <h5 class="section-title mb-1">
+
+                        Tablero de pedidos
+
+                    </h5>
+
+                    <small class="text-muted">
+
+                        Pedidos organizados por orden de llegada.
+
+                    </small>
+
+                </div>
+
+                <button type="button"
+                    class="btn btn-outline-secondary"
+                    id="btnActualizarCocina">
+
+                    <i class="bi bi-arrow-clockwise me-1"></i>
+                    Actualizar pedidos
+
+                </button>
+
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-lg-4">
+
+                    <div class="columna-cocina columna-pendientes">
+
+                        <h5 class="text-warning mb-3">
+
+                            <i class="bi bi-clock me-2"></i>
+                            Pendientes
+
+                        </h5>
+
+                        <div id="pedidosPendientesCocina"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="columna-cocina columna-preparacion">
+
+                        <h5 class="text-primary mb-3">
+
+                            <i class="bi bi-fire me-2"></i>
+                            En preparación
+
+                        </h5>
+
+                        <div id="pedidosPreparacionCocina"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="columna-cocina columna-listos">
+
+                        <h5 class="text-success mb-3">
+
+                            <i class="bi bi-check-circle me-2"></i>
+                            Listos para entregar
+
+                        </h5>
+
+                        <div id="pedidosListosCocina"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="text-center text-muted py-4">
+
+        <small>
+            Restaurante Siglo XXI | Gestión de cocina
+        </small>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/datos.js"></script>
+
+    <script src="js/auth.js"></script>
+
+    <script src="js/pedidos.js"></script>
+
+    <script src="js/cocina.js"></script>
+
+</body>
+
+</html>

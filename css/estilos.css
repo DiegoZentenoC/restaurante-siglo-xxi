@@ -1,0 +1,1025 @@
+
+/* ========================================
+   RESTAURANTE SIGLO XXI
+   Hoja de estilos principal
+======================================== */
+
+/* Variables de identidad visual */
+
+:root {
+    --cafe: #5C4033;
+    --crema: #F5F0E8;
+    --terracota: #C87941;
+    --verde: #477A50;
+    --gris: #333333;
+    --blanco: #FFFFFF;
+    --borde: #DED5CC;
+}
+
+/* Configuración general */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Roboto', Arial, sans-serif;
+    color: var(--gris);
+    background-color: var(--crema);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+/* Pantalla de inicio de sesión */
+
+.login-body {
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #5C4033 0%,
+        #8C6249 55%,
+        #C87941 100%
+    );
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 460px;
+    background-color: var(--blanco);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+/* Identidad del restaurante */
+
+.restaurant-logo {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background-color: var(--cafe);
+    color: var(--blanco);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 38px;
+}
+
+.restaurant-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--cafe);
+    margin-bottom: 8px;
+}
+
+.login-title {
+    font-size: 23px;
+    font-weight: 600;
+    color: var(--cafe);
+}
+
+/* Formularios */
+
+.form-label {
+    font-weight: 500;
+    color: var(--gris);
+    margin-bottom: 8px;
+}
+
+.form-control,
+.form-select {
+    min-height: 46px;
+    border: 1px solid var(--borde);
+    font-size: 15px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--terracota);
+    box-shadow: 0 0 0 3px rgba(200, 121, 65, 0.20);
+}
+
+.input-group-text {
+    background-color: var(--crema);
+    border-color: var(--borde);
+    color: var(--cafe);
+}
+
+/* Botones principales */
+
+.btn-principal {
+    background-color: #A65D2E;
+    color: var(--blanco);
+    border: none;
+    border-radius: 8px;
+    min-height: 48px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.btn-principal:hover,
+.btn-principal:focus {
+    background-color: var(--cafe);
+    color: var(--blanco);
+}
+
+.btn-principal:active {
+    background-color: #493328;
+    color: var(--blanco);
+}
+
+.btn-confirmar {
+    background-color: var(--verde);
+    color: var(--blanco);
+    border: none;
+}
+
+.btn-confirmar:hover {
+    background-color: #365E3D;
+    color: var(--blanco);
+}
+
+/* Enlaces de ayuda */
+
+.support-link {
+    color: var(--cafe);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.support-link:hover {
+    text-decoration: underline;
+    color: var(--cafe);
+}
+
+/* Accesibilidad */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--cafe);
+    outline-offset: 3px;
+}
+
+/* Diseño responsivo */
+
+@media (max-width: 576px) {
+
+    .login-card {
+        padding: 28px 22px;
+        border-radius: 15px;
+    }
+
+    .restaurant-title {
+        font-size: 21px;
+    }
+
+    .restaurant-logo {
+        width: 70px;
+        height: 70px;
+        font-size: 30px;
+    }
+
+    .login-title {
+        font-size: 20px;
+    }
+
+}
+
+/* Reducción de movimiento */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
+
+
+/* ========================================
+   PANEL DE ADMINISTRACIÓN
+======================================== */
+
+/* Estructura principal */
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.dashboard-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    margin-left: 260px;
+    transition: margin-left 0.3s ease;
+}
+
+/* ========================================
+   MENÚ LATERAL
+======================================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--cafe);
+    color: var(--blanco);
+    overflow-y: auto;
+    z-index: 1040;
+    transition: transform 0.3s ease;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 28px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.sidebar-brand > i {
+    font-size: 32px;
+}
+
+.sidebar-brand h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.sidebar-brand span {
+    font-size: 12px;
+    color: #DED5CC;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 15px 12px;
+}
+
+.nav-section {
+    display: block;
+    margin: 22px 12px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #DED5CC;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 4px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--blanco);
+    text-decoration: none;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.sidebar-link i {
+    font-size: 18px;
+}
+
+.sidebar-link:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--blanco);
+}
+
+.sidebar-link.active {
+    background-color: #8C6249;
+    color: var(--blanco);
+    font-weight: 500;
+}
+
+.sidebar-link:focus-visible {
+    outline: 2px solid var(--blanco);
+    outline-offset: 2px;
+}
+
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+    font-size: 12px;
+    color: #DED5CC;
+}
+
+.sidebar-footer small {
+    display: block;
+    margin-top: 5px;
+}
+
+/* ========================================
+   ENCABEZADO PRINCIPAL
+======================================== */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    min-height: 85px;
+    padding: 18px 30px;
+    background-color: var(--blanco);
+    border-bottom: 1px solid var(--borde);
+}
+
+.dashboard-header h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--cafe);
+}
+
+#btnMenu {
+    font-size: 23px;
+    color: var(--cafe);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--crema);
+    color: var(--cafe);
+    font-size: 22px;
+}
+
+.user-profile strong {
+    display: block;
+    font-size: 14px;
+}
+
+.user-profile small {
+    display: block;
+    font-size: 12px;
+    color: #666666;
+}
+
+/* ========================================
+   CONTENIDO PRINCIPAL
+======================================== */
+
+.dashboard-content {
+    flex: 1;
+    padding: 30px;
+}
+
+.welcome-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+    padding: 30px;
+    border-radius: 14px;
+    background: linear-gradient(
+        120deg,
+        #5C4033,
+        #8C6249
+    );
+    color: var(--blanco);
+}
+
+.welcome-banner h2 {
+    margin-bottom: 10px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.welcome-banner p {
+    margin: 0;
+    color: var(--crema);
+    font-size: 15px;
+}
+
+.welcome-banner > i {
+    font-size: 65px;
+    opacity: 0.8;
+}
+
+/* ========================================
+   TARJETAS DE INDICADORES
+======================================== */
+
+.metric-card {
+    height: 100%;
+    padding: 24px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background-color: var(--blanco);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.metric-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    background-color: var(--crema);
+    color: #A65D2E;
+    font-size: 23px;
+}
+
+.metric-card span {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #666666;
+}
+
+.metric-card h3 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--cafe);
+}
+
+/* ========================================
+   CONTENEDORES Y ACCESOS RÁPIDOS
+======================================== */
+
+.content-card {
+    padding: 25px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background-color: var(--blanco);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.section-title {
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--cafe);
+}
+
+.quick-access {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    padding: 18px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background-color: var(--crema);
+    color: var(--cafe);
+    text-align: left;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.quick-access i {
+    font-size: 22px;
+}
+
+.quick-access:hover {
+    background-color: var(--cafe);
+    color: var(--blanco);
+}
+
+/* ========================================
+   TABLAS ADMINISTRATIVAS
+======================================== */
+
+.table {
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+.table thead th {
+    padding: 14px;
+    background-color: var(--crema);
+    color: var(--cafe);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 14px;
+}
+
+.table-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ========================================
+   PIE DE PÁGINA
+======================================== */
+
+.dashboard-footer {
+    padding: 20px;
+    border-top: 1px solid var(--borde);
+    background-color: var(--blanco);
+    color: #666666;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* ========================================
+   CONTROL DEL MENÚ LATERAL
+======================================== */
+
+.dashboard-layout.sidebar-collapsed .sidebar {
+    transform: translateX(-100%);
+}
+
+.dashboard-layout.sidebar-collapsed .dashboard-main {
+    margin-left: 0;
+}
+
+/* ========================================
+   DISEÑO RESPONSIVO
+======================================== */
+
+@media (max-width: 991px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+        box-shadow: 5px 0 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .dashboard-main {
+        margin-left: 0;
+    }
+
+    .dashboard-layout.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+
+    .dashboard-header {
+        padding: 18px 20px;
+    }
+
+    .dashboard-content {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .dashboard-header h1 {
+        font-size: 16px;
+    }
+
+    .dashboard-header {
+        padding: 12px;
+    }
+
+    .dashboard-content {
+        padding: 15px;
+    }
+
+    .user-profile > div:last-child {
+        display: none;
+    }
+
+    .welcome-banner {
+        padding: 22px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 20px;
+    }
+
+    .welcome-banner > i {
+        display: none;
+    }
+
+    .metric-card,
+    .content-card {
+        padding: 18px;
+    }
+
+    .metric-card h3 {
+        font-size: 28px;
+    }
+
+}
+
+
+/* ========================================
+   MÓDULO DE GESTIÓN DE MESAS
+======================================== */
+
+.indicador-modulo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    padding: 18px;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+}
+
+.indicador-modulo i {
+    font-size: 1.5rem;
+}
+
+.indicador-modulo span {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.indicador-modulo strong {
+    font-size: 1.8rem;
+    color: var(--cafe);
+}
+
+.tarjeta-mesa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 185px;
+    height: 100%;
+    padding: 20px 12px;
+    text-align: center;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.tarjeta-mesa:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.08);
+}
+
+.icono-mesa {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.mesa-disponible {
+    background-color: #edf5ed;
+    border-color: #b7cfb8;
+    color: #477a50;
+}
+
+.mesa-ocupada {
+    background-color: #fff1e3;
+    border-color: #dfc19f;
+    color: #a65d2e;
+}
+
+.mesa-fuera-servicio {
+    background-color: #eeeeee;
+    border-color: #cccccc;
+    color: #6c757d;
+}
+
+@media (max-width: 576px) {
+    .indicador-modulo {
+        padding: 12px;
+    }
+
+    .indicador-modulo strong {
+        font-size: 1.5rem;
+    }
+
+    .tarjeta-mesa {
+        min-height: 160px;
+        padding: 12px 8px;
+    }
+
+    .icono-mesa {
+        font-size: 2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tarjeta-mesa {
+        transition: none;
+    }
+
+    .tarjeta-mesa:hover {
+        transform: none;
+    }
+}
+
+
+/* ========================================
+   MÓDULO DE ÓRDENES DE COMPRA
+======================================== */
+
+.monto-indicador {
+    font-size: clamp(1rem, 1.4vw, 1.4rem) !important;
+    overflow-wrap: anywhere;
+}
+
+#tablaCompras td {
+    vertical-align: middle;
+}
+
+#tablaCompras .numero-compra {
+    font-weight: 600;
+    color: var(--cafe);
+    white-space: nowrap;
+}
+
+#tablaCompras .total-compra {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#tablaCompras .table-actions {
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+
+/* ========================================
+   FORMULARIO DE ÓRDENES DE COMPRA
+======================================== */
+
+#modalCompra .modal-content {
+    border: 0;
+    border-radius: 16px;
+}
+
+#formularioCompra {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#formularioCompra .modal-body {
+    overflow-y: auto;
+}
+
+#formularioCompra .modal-header,
+#formularioCompra .modal-footer {
+    flex-shrink: 0;
+}
+
+.tabla-detalle-compra {
+    min-width: 760px;
+}
+
+.tabla-detalle-compra th:first-child {
+    min-width: 230px;
+}
+
+.tabla-detalle-compra input {
+    min-width: 100px;
+}
+
+.tabla-detalle-compra .subtotal-detalle {
+    font-weight: 600;
+    white-space: nowrap;
+    text-align: right;
+}
+
+.resumen-compra {
+    background-color: var(--crema);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.total-resumen-compra {
+    font-size: 1.6rem;
+    color: var(--verde);
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 576px) {
+
+    .resumen-compra {
+        padding: 15px;
+    }
+
+    .total-resumen-compra {
+        font-size: 1.3rem;
+    }
+
+}
+
+
+/* ========================================
+   PERFIL DEL CLIENTE - CARTA DIGITAL
+======================================== */
+
+.cliente-body {
+    background-color: var(--crema);
+    min-height: 100vh;
+}
+
+.cliente-header {
+    background-color: var(--cafe);
+    color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.cliente-bienvenida {
+    background: linear-gradient(
+        135deg,
+        #5C4033,
+        #936548
+    );
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 40px;
+}
+
+.cliente-bienvenida h1 {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+}
+
+.cliente-bienvenida small {
+    letter-spacing: 2px;
+    color: #EADFD4;
+}
+
+.tarjeta-carta {
+    background-color: #ffffff;
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease;
+}
+
+.tarjeta-carta:hover {
+    box-shadow: 0 5px 18px rgba(92, 64, 51, 0.12);
+}
+
+.imagen-carta {
+    height: 180px;
+    background-color: #EADFD4;
+    color: var(--cafe);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.imagen-carta i {
+    font-size: 3.5rem;
+}
+
+.imagen-carta img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.categoria-producto {
+    color: #A65D2E;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.nombre-producto {
+    color: var(--cafe);
+    font-weight: 600;
+}
+
+.precio-producto {
+    font-weight: 700;
+}
+
+#panelCarrito {
+    --bs-offcanvas-width: 440px;
+}
+
+@media (max-width: 576px) {
+
+    .cliente-bienvenida {
+        padding: 25px;
+    }
+
+    .cliente-bienvenida h1 {
+        font-size: 1.7rem;
+    }
+
+    .imagen-carta {
+        height: 150px;
+    }
+
+    #panelCarrito {
+        --bs-offcanvas-width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tarjeta-carta {
+        transition: none;
+    }
+}
+
+
+/* ========================================
+   PERFIL DE COCINA
+======================================== */
+
+.columna-cocina {
+    padding: 18px;
+    border-radius: 12px;
+    min-height: 350px;
+    height: 100%;
+}
+
+.columna-pendientes {
+    background-color: #FFF5DF;
+    border: 1px solid #EBD9AE;
+}
+
+.columna-preparacion {
+    background-color: #EAF1FA;
+    border: 1px solid #CCDDF2;
+}
+
+.columna-listos {
+    background-color: #EAF3EB;
+    border: 1px solid #C9DDCC;
+}
+
+.tarjeta-pedido-cocina {
+    background-color: #FFFFFF;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.numero-pedido-cocina {
+    color: var(--cafe);
+    font-weight: 600;
+}
+
+.detalle-pedido-cocina {
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+
+.detalle-pedido-cocina li {
+    margin-bottom: 6px;
+}
+
+.columna-pendientes h5.text-warning {
+    color: #946200 !important;
+}
+
+@media (max-width: 991px) {
+
+    .columna-cocina {
+        min-height: 180px;
+    }
+
+}

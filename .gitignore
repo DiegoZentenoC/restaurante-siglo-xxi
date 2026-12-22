@@ -1,0 +1,22 @@
+# Configuraciones locales del editor
+.vscode/
+.idea/
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Dependencias
+node_modules/
+
+# Archivos de registro
+*.log
+
+# Evidencias académicas locales
+docs/capturas/
